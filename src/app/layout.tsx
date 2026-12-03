@@ -54,7 +54,25 @@ export default function RootLayout({
 
                 {isProd && (
                     <>
-                        {/* TODO: 이 사이트용 광고 스크립트(네이버 WCS·구글 태그·틱톡·당근 픽셀 등) 발급 후 여기에 추가 */}
+                        {/* TODO: 이 사이트용 추가 광고 스크립트 발급 후 여기에 추가 */}
+                        {/* 네이버 WCS 스크립트 */}
+                        <Script id="naver-wcs" strategy="afterInteractive">
+                            {`
+                                window.wcs_add = window.wcs_add || {};
+                                window.wcs_add["wa"] = "s_4ba6c41ae7ea";
+                                window._nasa = window._nasa || {};
+
+                                var naverWcsScript = document.createElement("script");
+                                naverWcsScript.src = "https://wcs.naver.net/wcslog.js";
+                                naverWcsScript.onload = function () {
+                                    if (window.wcs) {
+                                        window.wcs.inflow();
+                                        window.wcs_do();
+                                    }
+                                };
+                                document.head.appendChild(naverWcsScript);
+                            `}
+                        </Script>
                         {/* 틱톡 스크립트 */}
                         <Script id="tiktok-pixel" strategy="afterInteractive">
                             {`

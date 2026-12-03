@@ -14,10 +14,11 @@ const Complete = () => {
         // 이미 처리된 전환인 경우 중복 실행 방지
         if (sessionStorage.getItem(`conv_${token}`) === 'done') return;
 
-        // TODO: 이 사이트용 전환 스크립트(구글 Ads·네이버·틱톡·당근 등) 발급 후 여기에서 호출
+        // TODO: 이 사이트용 추가 전환 스크립트 발급 후 여기에서 호출
         // 전환 스크립트 (픽셀별 전송 여부를 따로 관리, 알림창보다 먼저 전송)
         let tiktokSent = false;
         let googleSent = false;
+        let naverSent = false;
         let finished = false;
 
         const finish = () => {
@@ -39,7 +40,11 @@ const Complete = () => {
                 });
                 googleSent = true;
             }
-            return tiktokSent && googleSent;
+            if (!naverSent && typeof window.wcs?.trans === 'function') {
+                window.wcs.trans({ type: 'lead' });
+                naverSent = true;
+            }
+            return tiktokSent && googleSent && naverSent;
         };
 
         if (trySend()) {
