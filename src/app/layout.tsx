@@ -16,7 +16,7 @@ const LocalFont = localFont({
 });
 
 export const metadata: Metadata = {
-    title: '채움회생',
+    title: '채움회생 | 개인회생 상담',
     description: '매달 갚는 돈이 버겁다면, 개인회생. 채움회생 무료 진단·상담',
     keywords: [],
     icons: {

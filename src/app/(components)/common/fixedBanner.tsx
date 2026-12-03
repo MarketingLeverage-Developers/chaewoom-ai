@@ -72,7 +72,8 @@ const FixedBanner = () => {
                         <small className="dl-pc">혼자 고민하지 마세요</small>
                         <span>
                             <span className="dl-pc">지금 </span>
-                            <span className="blue">무료 진단·상담</span> 받아보세요
+                            <span className="blue">무료 진단·상담</span>
+                            <span className="dl-pc"> 받아보세요</span>
                         </span>
                     </p>
                     <div className="dl-actions">
@@ -82,6 +83,9 @@ const FixedBanner = () => {
                         </a>
                         <a className="dl-call" href={`tel:${TEL}`} aria-label="전화 상담">
                             <PhoneIcon size={18} />
+                        </a>
+                        <a className="dl-check" href="#calc">
+                            자가진단하기
                         </a>
                         <a className="pill pill-sm" href="#consult">
                             상담 신청

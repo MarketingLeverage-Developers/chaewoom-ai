@@ -21,7 +21,7 @@ const Section5 = () => {
             <div className="container">
                 <div className="s-head reveal">
                     <div>
-                        <Eyebrow num="05" label="서류 준비" />
+                        <Eyebrow num="09" label="서류 준비" />
                         <h2 className="s-title">
                             필요한 서류만
                             <br />

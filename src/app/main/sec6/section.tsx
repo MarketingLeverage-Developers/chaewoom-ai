@@ -46,7 +46,7 @@ const Section6 = () => {
             <div className="band">
                 <div className="container">
                     <SectionHead
-                        num="06"
+                        num="11"
                         label="함께하면"
                         dark
                         title={

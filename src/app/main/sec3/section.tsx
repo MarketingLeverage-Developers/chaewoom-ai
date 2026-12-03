@@ -26,7 +26,7 @@ const Section3 = () => {
         <section className="section ways" id="ways">
             <div className="container">
                 <SectionHead
-                    num="03"
+                    num="07"
                     label="해결 방법"
                     title={
                         <>
@@ -63,7 +63,7 @@ const Section3 = () => {
                                         <p className="scr-h roll2">
                                             <span className="roll2-track">
                                                 <span>
-                                                    홍길동님의
+                                                    고객님의
                                                     <br />
                                                     변제금 계산 결과예요
                                                 </span>
@@ -110,7 +110,7 @@ const Section3 = () => {
                                         </div>
                                         <div className="scr-chips">
                                             <div className="scr-chips-track">
-                                                <span className="scr-chip on">예시 계산</span>
+                                                <span className="scr-chip on">변제금 계산</span>
                                                 <span className="scr-chip">사건마다 다름</span>
                                                 <span className="scr-chip">원칙 3년</span>
                                                 <span className="scr-chip">최장 5년</span>
@@ -224,7 +224,7 @@ const Section3 = () => {
                                         </div>
                                         <div className="scr-chips">
                                             <div className="scr-chips-track">
-                                                <span className="scr-chip on">예시</span>
+                                                <span className="scr-chip on">영업소득</span>
                                                 <span className="scr-chip">자영업</span>
                                                 <span className="scr-chip">프리랜서</span>
                                                 <span className="scr-chip">법인 대표</span>

@@ -1,4 +1,4 @@
-// 랜딩 움직임 M1–M9 (원본 시안 2 스크립트를 그대로 옮김)
+// 랜딩 움직임 M1–M9 + 성공 사례·후기 (원본 시안 2 스크립트를 그대로 옮김)
 // 화면에 보일 때만 진행. 움직임 줄이기 설정이면 html.motion 이 없어서 글자 등장(M9)만 바로 보임
 
 type El = HTMLElement;
@@ -113,24 +113,36 @@ export function startLandingMotion() {
     setTimeout(() => $('.chev')?.classList.add('is-on'), 800);
 
     // ── M3 맞춤형 해결 방법: 구슬 → 알림 카드 펼침 → 새 카드가 맨 위에 생기고 이전 카드는 한 칸씩 아래로 ──
+    // 맨 위 카드가 펼쳐지는 동시에 아래 3장이 그 뒤에서 차례로 내려와 약 1.6초 만에 4장이 다 보임.
+    // 아래 칸은 '먼저 왔던 카드' 순서(맨 위 0 → 3 → 2 → 1)라 다음에 올라오는 카드가 맨 아래에서 빠지는 카드와 같아 겹쳐 보이지 않음
     const notice = $('[data-notice]');
     const tpl = $$('.notice-card', notice).map((c) => c.cloneNode(true) as El); // 나오는 순서
     const stack = $$('.notice-card', notice);
-    stack.splice(1).forEach((c) => c.remove()); // 처음엔 첫 카드만
+    stack.splice(1).forEach((c) => c.remove());
+    [3, 2, 1].forEach((k) => {
+        const c = tpl[k].cloneNode(true) as El;
+        c.dataset.slot = 'wait';
+        notice.appendChild(c);
+        stack.push(c);
+    });
     let mi = 0;
+    let firstHold = true;
     play(
         notice,
         async () => {
-            await sleep(100);
             notice.classList.replace('st0', 'st1'); // 구슬
-            await sleep(700);
+            await sleep(240);
             notice.classList.replace('st1', 'st2'); // 카드로 펼쳐짐
-            await sleep(600);
-            notice.classList.remove('st2'); // 문구·물체 등장
             await sleep(300);
+            notice.classList.remove('st2'); // 문구·물체 등장
+            for (let i = 1; i < stack.length; i++) {
+                stack[i].dataset.slot = String(i); // 아래 3장 차례로
+                await sleep(140);
+            }
         },
         async () => {
-            await wait(notice, 2200);
+            await wait(notice, firstHold ? 2600 : 2200);
+            firstHold = false;
             mi = (mi + 1) % tpl.length;
             const card = tpl[mi].cloneNode(true) as El;
             card.dataset.slot = 'new';
@@ -390,50 +402,64 @@ export function startLandingMotion() {
         }
     );
 
-    // ── M8 마지막 상담 휴대폰: 점이 튀어 저울로 → 이름·번호가 한 글자씩 입력 → 버튼 → 완료 ──
-    const apply = $('[data-demo="apply"]');
-    play(apply, null, async () => {
-        const ph = apply;
-        const splash = $('.f-splash', ph);
-        const dot = $('.f-dot', ph);
-        const fields = $$('.f-field', ph);
-        const agree = $('.f-agree', ph);
-        const btn = $('.scr.b .scr-btn', ph);
-        ph.classList.remove('on-b', 'on-c');
-        splash.classList.add('pre');
-        dot.classList.remove('is-bounce');
-        void dot.offsetWidth;
-        fields.forEach((f) => {
-            $('b', f).textContent = '';
-            f.classList.remove('is-typing');
+    // ── 성공 사례: 카드가 보이면 도넛이 0부터 차오르고 탕감률 숫자가 올라감 (한 번) ──
+    const caseGrid = $('[data-cases]');
+    if (caseGrid) {
+        const donuts = $$('.case-donut', caseGrid);
+        donuts.forEach((d) => {
+            d.style.setProperty('--p', '0');
+            zero($('b', d));
         });
-        agree.classList.remove('on');
-        await wait(ph, 100);
-        dot.classList.add('is-bounce');
-        await sleep(900);
-        dot.classList.remove('is-bounce');
-        splash.classList.remove('pre');
-        await wait(ph, 1000);
-        ph.classList.add('on-b');
-        await wait(ph, 500);
-        for (const f of fields) {
-            f.classList.add('is-typing');
-            const b = $('b', f);
-            const text = f.dataset.type!;
-            for (const ch of text) {
-                b.textContent += ch;
-                await sleep(text.length > 5 ? 70 : 150);
-            }
-            await sleep(250);
-            f.classList.remove('is-typing');
-        }
-        agree.classList.add('on');
-        await wait(ph, 500);
-        btn.classList.add('is-press');
-        await sleep(180);
-        btn.classList.remove('is-press');
-        await wait(ph, 400);
-        ph.classList.replace('on-b', 'on-c');
-        await wait(ph, 2200);
-    });
+        play(
+            caseGrid,
+            async () => {
+                await sleep(250);
+                donuts.forEach((d, i) =>
+                    setTimeout(() => {
+                        tweenVar(d, '--p', +d.dataset.p!, 1100);
+                        countUp($('b', d), 1100);
+                    }, i * 90)
+                );
+            },
+            null
+        );
+    }
+    // 결과 숫자 띠: 95% · 99% 가 0부터 올라가고 원형 게이지가 함께 참
+    const caseStats = $('[data-case-stats]');
+    if (caseStats) {
+        const statNums = $$('[data-count]', caseStats);
+        const statArcs = $$('.cs-arc', caseStats);
+        statNums.forEach(zero);
+        statArcs.forEach((a) => a.style.setProperty('--p', '0'));
+        play(
+            caseStats,
+            async () => {
+                await sleep(200);
+                statNums.forEach((n) => countUp(n, 1300));
+                statArcs.forEach((a) => tweenVar(a, '--p', +a.dataset.p!, 1300));
+            },
+            null
+        );
+    }
+
+    // ── 후기: 3.2초마다 한 장씩 넘어감 (마지막이면 처음으로). 만지고 6초 동안 · 마우스가 올라가 있으면 · 상세 창이 열려 있으면 쉼 ──
+    const rvWrap = $('[data-rv]');
+    if (rvWrap) {
+        let rvTouched = 0;
+        ['pointerdown', 'wheel', 'touchstart', 'focusin'].forEach((ev) =>
+            rvWrap.addEventListener(ev, () => (rvTouched = Date.now()), { passive: true })
+        );
+        const next = $('[data-rv-next]', rvWrap);
+        play(rvWrap, null, async () => {
+            await wait(rvWrap, 3200);
+            // 휴대폰은 누른 뒤 :hover 가 남아 있을 수 있어 마우스 기기에서만 봄
+            if (
+                Date.now() - rvTouched < 6000 ||
+                (matchMedia('(hover: hover)').matches && rvWrap.matches(':hover')) ||
+                document.querySelector('.sheet[open]')
+            )
+                return;
+            next.click();
+        });
+    }
 }

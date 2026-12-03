@@ -29,13 +29,12 @@ const Section1 = () => {
                         해결할 수 있습니다
                     </h1>
                     <p className="hero-desc">
-                        최대 95%까지 빚을 탕감받고
-                        <br />월 납부액을 줄일 수 있습니다.
+                        빚은 최대 95%까지 탕감, 월 납부액은 가볍게.
                         <br />
                         오늘 무료상담 받고 부담 줄여보세요.
                     </p>
                     <div className="hero-actions">
-                        <a className="pill hero-cta" href="#consult">
+                        <a className="pill hero-cta" href="#calc">
                             무료 진단 신청
                         </a>
                         <a className="hero-tel" href={`tel:${TEL}`}>

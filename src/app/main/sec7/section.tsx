@@ -23,14 +23,14 @@ const Section7 = () => {
         <section className="section faq" id="faq">
             <div className="container faq-grid">
                 <div className="faq-head reveal">
-                    <Eyebrow num="07" label="궁금한 점" />
+                    <Eyebrow num="12" label="궁금한 점" />
                     <h2 className="s-title">자주 묻는 질문</h2>
                     <p className="s-desc">
                         더 궁금한 점은
                         <br />
                         무료 상담에서 물어보세요
                     </p>
-                    <a className="pill pill-sm" href="#consult">
+                    <a className="pill pill-sm" href="#calc">
                         무료 진단 신청
                     </a>
                 </div>

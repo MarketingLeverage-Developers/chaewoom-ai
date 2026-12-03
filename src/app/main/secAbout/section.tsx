@@ -13,7 +13,7 @@ const SectionAbout = () => {
         <section className="section about" id="about">
             <div className="container">
                 <SectionHead
-                    num="02"
+                    num="06"
                     label="개인회생이란"
                     title={
                         <>
@@ -22,13 +22,7 @@ const SectionAbout = () => {
                             어떻게 가능할까요?
                         </>
                     }
-                    desc={
-                        <>
-                            개인회생 제도를 이용해
-                            <br />
-                            채무 조정을 도와드려요
-                        </>
-                    }
+                    desc="개인회생 제도를 이용해 채무 조정을 도와드려요"
                 />
                 <div className="about-card reveal">
                     <span className="about-label">개인회생이란?</span>

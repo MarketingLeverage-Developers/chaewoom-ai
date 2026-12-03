@@ -2,19 +2,22 @@
 import PrivacyAgreement from '@/headful/PrivacyAgreement/PrivacyAgreement';
 import { useForm } from '../formProvider';
 
-/** 마지막 상담 섹션의 신청 폼 (원본 시안의 .form 그대로) */
+/** 마지막 상담 섹션의 흰 신청 카드 (원본 시안 2의 .form.fa-form 그대로) */
 const Form = () => {
     const { form, note, updateForm, handleButtonClick, isSubmitting } = useForm();
 
     return (
         <form
-            className="form"
+            className="form fa-form"
             onSubmit={(e) => {
                 e.preventDefault();
                 handleButtonClick();
             }}
             noValidate
         >
+            <p className="fa-form-h">
+                <b>이름과 전화번호</b>만 남겨 주세요
+            </p>
             <input
                 className="input"
                 name="name"
@@ -46,7 +49,7 @@ const Form = () => {
                 <span>
                     상담을 위한 개인정보(이름, 전화번호) 수집·이용에 동의합니다
                     <span style={{ display: 'inline-block', marginLeft: 6 }}>
-                        <PrivacyAgreement title="전문보기" decoration="underline" trigger={14} color="#DBE6FF" />
+                        <PrivacyAgreement title="전문보기" decoration="underline" trigger={14} color="#5A5B63" />
                     </span>
                 </span>
             </label>
