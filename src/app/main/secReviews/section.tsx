@@ -50,7 +50,7 @@ const SectionReviews = () => {
                             <b>10</b>실제 후기
                         </p>
                         <h2 className="s-title">
-                            <span className="grad-text">채무 최대 95% 탕감</span>,
+                            <span className="grad-text">채무 최대 93% 탕감</span>,
                             <br />
                             채움회생과 함께 다시 시작한 이야기
                         </h2>

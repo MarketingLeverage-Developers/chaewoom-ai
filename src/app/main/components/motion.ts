@@ -424,7 +424,7 @@ export function startLandingMotion() {
             null
         );
     }
-    // 결과 숫자 띠: 95% · 99% 가 0부터 올라가고 원형 게이지가 함께 참
+    // 결과 숫자 띠: 93% · 99% 가 0부터 올라가고 원형 게이지가 함께 참
     const caseStats = $('[data-case-stats]');
     if (caseStats) {
         const statNums = $$('[data-count]', caseStats);
