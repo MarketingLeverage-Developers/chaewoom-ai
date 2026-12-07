@@ -47,8 +47,8 @@ const Footer = () => {
                 ))}
             </dl>
             <p className="disclaimer">
-                개인회생은 법원의 판단에 따라 결과가 달라지며, 감면 금액과 기간은 사건마다 다릅니다. © 채움법률사무소.
-                All Rights Reserved.
+                개인회생은 법원의 판단에 따라 결과가 달라지며, 감면 금액과 기간은 사건마다 다릅니다. © All Rights
+                Reserved.
             </p>
         </footer>
     );

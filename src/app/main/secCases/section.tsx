@@ -79,14 +79,14 @@ const SectionCases = () => {
                                 r="34"
                                 pathLength={100}
                                 transform="rotate(-90 40 40)"
-                                data-p="95"
-                                style={{ '--p': 95 } as React.CSSProperties}
+                                data-p="93"
+                                style={{ '--p': 93 } as React.CSSProperties}
                             />
                             <path d="M40 28v22M31 42l9 9 9-9" />
                         </svg>
                         <small>실제 최대 탕감률</small>
-                        <b data-count="95" data-suffix="%">
-                            95%
+                        <b data-count="93" data-suffix="%">
+                            93%
                         </b>
                     </div>
                     <div className="cs-item">
