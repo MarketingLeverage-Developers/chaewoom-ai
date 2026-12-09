@@ -98,20 +98,16 @@ const SectionVideos = () => {
         <section className="section videos" id="videos">
             <div className="container">
                 <SectionHead
-                    num="05"
-                    label="변호사 영상"
                     title={
                         <>
                             혼자 고민하던 그 질문,
-                            <br />
-                            <span className="grad-text">대표변호사가 직접</span> 답해요
+                            <br className="m-br" /> <span className="grad-text">대표변호사가 직접</span> 답해요
                         </>
                     }
                     desc={
                         <>
                             상담에서 가장 많이 받는 질문 8가지를 골랐어요.
-                            <br />
-                            지금 내 상황과 비슷한 질문부터 눌러 보세요.
+                            <br className="m-br" /> 지금 내 상황과 비슷한 질문부터 눌러 보세요.
                         </>
                     }
                 />

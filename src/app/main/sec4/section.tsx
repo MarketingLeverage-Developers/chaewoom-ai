@@ -1,29 +1,45 @@
 import SectionHead from '../components/sectionHead';
 
-// 4. 변제 현황 (M5): 대시보드 카드 8장, 하나씩 강조되며 그래프가 차오름
-// A씨는 실제 의뢰인 데이터 (시안 2, 12/03 확인). 이름은 가림
 const Section4 = () => {
     return (
         <section className="section analysis" id="analysis">
             <div className="container">
                 <SectionHead
-                    num="08"
-                    label="변제 현황"
                     title={
                         <>
-                            매달 갚는 돈이 얼마나 달라지는지
-                            <br />
-                            한눈에 볼 수 있어요
+                            채움과 함께하면
+                            <br className="m-br" /> <span className="grad-text">이런 점이 달라요</span>
                         </>
                     }
                     desc={
                         <>
-                            실제 의뢰인 A씨의 변제 1년 차 모습으로
-                            <br />
-                            미리 살펴보세요
+                            서류 준비부터 매달 변제까지 한 번에 관리해 드리니,
+                            <br className="m-br" /> 하나하나 신경 쓰지 않으셔도 돼요
                         </>
                     }
                 />
+                <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+                    <defs>
+                        <symbol id="doc" viewBox="0 0 30 38">
+                            <path
+                                d="M5 1h14l10 10v22a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4z"
+                                fill="#fff"
+                                stroke="#b9cdf5"
+                                strokeWidth="1.5"
+                            />
+                            <path
+                                d="M19 1v6a4 4 0 0 0 4 4h6"
+                                fill="#eaf0fc"
+                                stroke="#b9cdf5"
+                                strokeWidth="1.5"
+                                strokeLinejoin="round"
+                            />
+                            <rect x="7" y="17" width="16" height="2.4" rx="1.2" fill="#b9cdf5" />
+                            <rect x="7" y="22.5" width="13" height="2.4" rx="1.2" fill="#b9cdf5" />
+                            <rect x="7" y="28" width="9" height="2.4" rx="1.2" fill="#b9cdf5" />
+                        </symbol>
+                    </defs>
+                </svg>
                 <div className="dash reveal">
                     <div className="dash-head">
                         <span className="case-avatar" aria-hidden="true">
@@ -115,7 +131,6 @@ const Section4 = () => {
                         <div className="acard" data-chart="docs">
                             <small>제출 서류</small>
                             <b>5개 모두 제출 완료</b>
-                            {/* 서류 5장이 하나씩 체크되며 모두 끝남 (#doc 아이콘은 sec2의 SVG 정의에 있음) */}
                             <ul className="a-docs">
                                 {['등본', '초본', '소득', '부채', '재산'].map((d) => (
                                     <li className="on" key={d}>

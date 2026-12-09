@@ -127,11 +127,10 @@
     .pill.pill-xs { height: 42px; padding: 0 20px; font-size: 15px; box-shadow: none; }
 
     /* ───── 공통: 섹션 머리 (번호 + 이름 → 제목 → 설명) ───── */
-    .eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; font-size: 14px; font-weight: var(--fw-bold); letter-spacing: 0.04em; color: var(--primary); }
-    .eyebrow b { display: grid; place-items: center; min-width: 32px; height: 24px; padding: 0 8px; border-radius: 8px; background: var(--pastel-ice); font-size: 12px; }
-    .eyebrow.on-dark { color: #c4d6ff; }
-    .eyebrow.on-dark b { background: #2b4b96; color: #fff; }
-    .s-head .s-desc { max-width: 36em; } /* 설명은 제목 바로 아래에 붙여서 (오른쪽에 따로 떠 있지 않게) */
+    .s-head { text-align: center; }
+    .s-head .s-desc { max-width: none; margin-left: auto; margin-right: auto; }
+    .s-head .s-title, .s-head .s-desc { text-wrap: balance; }
+    .m-br { display: none; }
 
     /* ───── 버튼 ───── */
     .pill {
@@ -186,42 +185,9 @@
     @keyframes chev { 0%, 20% { opacity: 0; translate: 0 -8px; } 45%, 70% { opacity: var(--o); translate: 0 0; } 100% { opacity: 0; translate: 0 6px; } }
     @keyframes bob { from { transform: translateY(-6px); } to { transform: translateY(8px); } }
 
-    /* ═════ M3 맞춤형 해결 방법: 구슬 → 알림 카드, 3초마다 새 카드가 위에 생기고 이전 카드는 아래로 쌓임 ═════ */
-    .picks { --glows: radial-gradient(40% 50% at 10% 60%, rgba(220, 231, 251, 0.9), transparent 70%), radial-gradient(35% 45% at 92% 40%, rgba(255, 242, 210, 0.9), transparent 70%); }
-    /* 왼쪽 제목 / 오른쪽 알림 카드 쌓임 */
-    .picks-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: center; gap: 60px; }
-    /* --ch 카드 높이, --gp 카드 사이 간격. 아래 칸으로 갈수록 0.06씩 작아짐 (1, .94, .88, .82) → 칸 위치 = 위 카드들 높이 합 + 간격 */
-    .notice { --ch: 120px; --gp: 14px; position: relative; width: min(600px, 100%); height: calc(var(--ch) * 3.64 + var(--gp) * 3); margin: 34px 0 0 auto; text-align: left; }
-    .notice-card {
-      position: absolute; left: 50%; top: 0; z-index: 4; width: 100%; height: var(--ch); border-radius: 28px;
-      translate: -50% 0; transform-origin: 50% 0; background: rgba(255, 255, 255, 0.95);
-      box-shadow: 0 24px 48px -16px rgba(var(--tint-rgb), 0.22), inset 0 0 0 1px #fff;
-      transition: width 0.6s cubic-bezier(.65, 0, .35, 1), border-radius 0.6s cubic-bezier(.65, 0, .35, 1), scale 0.7s cubic-bezier(.22, 1, .36, 1), translate 0.7s cubic-bezier(.22, 1, .36, 1), opacity 0.7s, filter 0.7s;
-    }
-    /* 쌓인 칸: 나오는 곳(맨 위)에서 멀어질수록 작고 흐릿하게 */
-    .notice-card[data-slot="1"] { z-index: 3; translate: -50% calc(var(--ch) + var(--gp)); scale: 0.94; opacity: 0.72; filter: blur(1.5px); }
-    .notice-card[data-slot="2"] { z-index: 2; translate: -50% calc(var(--ch) * 1.94 + var(--gp) * 2); scale: 0.88; opacity: 0.45; filter: blur(3px); }
-    .notice-card[data-slot="3"] { z-index: 1; translate: -50% calc(var(--ch) * 2.82 + var(--gp) * 3); scale: 0.82; opacity: 0.22; filter: blur(5px); }
-    .notice-card[data-slot="4"] { z-index: 0; translate: -50% calc(var(--ch) * 3.64 + var(--gp) * 4); scale: 0.76; opacity: 0; filter: blur(8px); }
-    /* 새 카드: 맨 위 자리에서 살짝 작게 시작해 튀어나옴 */
-    .notice-card[data-slot="new"] { z-index: 5; translate: -50% -18px; scale: 0.9; opacity: 0; transition-timing-function: cubic-bezier(.34, 1.56, .64, 1); transition-duration: 0.7s; }
-    /* 처음 펼쳐질 때 아래 3장: 맨 위 카드 뒤에 숨어 있다가 차례로 미끄러져 내려옴 */
-    .notice-card[data-slot="wait"] { z-index: 0; scale: 0.94; opacity: 0; filter: blur(4px); }
-    /* 첫 카드 단계: st0 숨김 → st1 구슬 → st2 카드로 펼쳐짐(내용 아직 없음) → 클래스 없음 = 완성. 움직임이 꺼져 있으면 처음부터 4장 쌓인 완성 상태 */
-    .motion .notice.st0 .notice-card { scale: 0; transition-timing-function: cubic-bezier(.34, 1.56, .64, 1); }
-    .motion .notice.st0 .notice-card, .motion .notice.st1 .notice-card { width: 120px; border-radius: 60px; }
-    .notice-spark { position: absolute; left: 24px; top: 24px; width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 40% 35%, #fff, #e7eefc); box-shadow: 0 6px 16px -6px rgba(var(--primary-rgb), 0.3); }
-    .notice-spark svg { width: 34px; height: 34px; animation: twinkle 2.4s var(--ease) infinite; }
-    @keyframes twinkle { 50% { transform: scale(0.82) rotate(12deg); } }
-    .notice-msg { position: absolute; left: 116px; right: 150px; top: 50%; translate: 0 -50%; font-size: 20px; font-weight: var(--fw-bold); line-height: 1.4; letter-spacing: -0.02em; transition: opacity 0.5s 0.1s, filter 0.5s 0.1s, transform 0.5s 0.1s; }
-    .notice-card[data-slot="new"] .notice-msg, .motion .notice:is(.st0, .st1, .st2) .notice-msg { opacity: 0; filter: blur(8px); transform: translateY(12px); transition-delay: 0s; }
-    /* 3D 물체는 맨 위 카드에만. 아래로 밀리면 줄어들며 사라짐 */
-    .notice-obj { position: absolute; right: 18px; top: -34px; width: 140px; height: 140px; filter: drop-shadow(0 16px 16px rgba(var(--tint-rgb), 0.2)); transition: opacity 0.5s 0.2s, transform 0.7s 0.2s cubic-bezier(.34, 1.56, .64, 1); }
-    .notice-card:not([data-slot="0"]) .notice-obj, .motion .notice:is(.st0, .st1, .st2) .notice-obj { opacity: 0; transform: scale(0.6) rotate(-12deg); transition-delay: 0s; }
-
     /* ═════ 개인회생이란: 제도 설명 → 바로 아래 3가지 해결 방법으로 이어짐 (메뉴 "개인회생이란" 도착 지점) ═════ */
     /* 빛 번짐은 섹션 안쪽에서 끝나게 (아래 섹션과 경계에서 잘려 보이지 않도록) */
-    .about { --glows: radial-gradient(35% 45% at 96% 30%, rgba(220, 231, 251, 0.85), transparent 70%), radial-gradient(30% 40% at 2% 58%, rgba(255, 242, 210, 0.7), transparent 70%); padding-bottom: 72px; }
+    .about { --glows: radial-gradient(35% 45% at 96% 30%, rgba(220, 231, 251, 0.85), transparent 70%), radial-gradient(30% 40% at 2% 58%, rgba(255, 242, 210, 0.7), transparent 70%); }
     /* 정의 카드: 현황판(.dash)과 같은 흰 판. 위 정의 한 문장 → 구분선 → 핵심 3가지 */
     .about-card { margin-top: 48px; padding: 40px; border-radius: 36px; background: #fff; box-shadow: 0 34px 70px -34px rgba(var(--tint-rgb), 0.3), inset 0 0 0 1px var(--line); }
     .about-label { display: inline-flex; padding: 7px 14px; border-radius: var(--r-pill); background: var(--pastel-ice); color: var(--primary-press); font-size: 14px; font-weight: var(--fw-bold); }
@@ -235,7 +201,7 @@
     .motion .about-fact.reveal { transition-delay: calc(var(--i, 0) * 0.12s); } /* 핵심 3가지가 차례로 올라옴 */
 
     /* ═════ M4 3가지 해결 방법: 지그재그 + 휴대폰 안이 앱처럼 동작 ═════ */
-    .ways { --glows: radial-gradient(40% 30% at 100% 25%, rgba(220, 231, 251, 0.8), transparent 70%), radial-gradient(40% 30% at 0% 75%, rgba(255, 242, 210, 0.75), transparent 70%); padding-top: 72px; }
+    .ways { --glows: radial-gradient(40% 30% at 100% 25%, rgba(220, 231, 251, 0.8), transparent 70%), radial-gradient(40% 30% at 0% 75%, rgba(255, 242, 210, 0.75), transparent 70%); }
 
     /* 나란히 놓인 카드 3장 (모바일은 옆으로 넘기기) */
     .way-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 56px; }
@@ -368,51 +334,9 @@
     .a-docs li:not(.on) .a-doc::after { transform: scale(0); }
     .note-small { margin-top: 40px; text-align: center; font-size: var(--fs-small); color: var(--text-sub); }
 
-    /* ═════ M6 서류 준비: 휴대폰 캐러셀 + 제목 단어가 굴러 바뀜 ═════ */
-    .docs { --glows: radial-gradient(40% 50% at 95% 80%, rgba(220, 231, 251, 0.7), transparent 70%); background-color: #fff; transition: background-color 1s ease-in-out; }
-    .docs.is-active { background-color: #f4f7fd; }
     /* 위에 제목·설명, 아래 가운데에 휴대폰 캐러셀 */
-    .docs .deck { width: 830px; max-width: 100%; margin: 56px auto 0; }
-    .roll-word { display: inline-block; vertical-align: bottom; height: calc(var(--fs-title) * var(--lh-title)); overflow: hidden; }
-    .roll-track { display: block; transition: transform 0.6s cubic-bezier(.65, 0, .35, 1); }
-    .roll-track > span { display: block; height: calc(var(--fs-title) * var(--lh-title)); white-space: nowrap; }
-    .deck { position: relative; height: 600px; }
-    .dphone { position: absolute; top: 20px; left: 0; transition: transform 0.8s cubic-bezier(.65, 0, .35, 1), opacity 0.8s cubic-bezier(.65, 0, .35, 1), box-shadow 0.8s; }
-    .dphone[data-pos="0"] { transform: translateX(0) scale(1); opacity: 1; z-index: 4; }
-    .dphone[data-pos="1"] { transform: translateX(190px) scale(0.96); opacity: 0.55; z-index: 3; box-shadow: none; }
-    .dphone[data-pos="2"] { transform: translateX(380px) scale(0.92); opacity: 0.25; z-index: 2; box-shadow: none; }
-    .dphone[data-pos="3"] { transform: translateX(560px) scale(0.9); opacity: 0; z-index: 1; box-shadow: none; }
-    .dphone[data-pos="L"] { transform: translateX(-170px) scale(0.96); opacity: 0; z-index: 5; }
-    .motion .deck.st0 .dphone[data-pos="0"] .scr { opacity: 0; }
 
-    /* ═════ M7 채움과 함께하면:카드가 왼쪽으로 계속 흐름 ═════ */
     /* 진한 남색 둥근 띠 안에서 카드가 흐름 */
-    .benefits { padding: 40px 0; }
-    .band {
-      position: relative; width: min(100% - 40px, 1360px); margin: 0 auto; padding: 100px 0 110px; border-radius: 40px; overflow: hidden; color: #fff;
-      background-color: #14306f;
-      background-image: radial-gradient(50% 70% at 92% 8%, rgba(69, 179, 242, 0.35), transparent 70%), radial-gradient(40% 60% at 0% 100%, rgba(255, 242, 214, 0.16), transparent 70%), linear-gradient(160deg, #1a3d8f, #0f255a);
-    }
-    .band .container { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; }
-    .band .s-title { position: relative; z-index: 2; color: #fff; }
-    .band .s-desc { color: #c9d8f5; }
-    .band .bcard { color: var(--text); } /* 띠의 흰 글자가 카드 안으로 상속되지 않게 */
-    .flow { position: relative; padding: 20px 0 40px; }
-    .flow-track { display: flex; gap: 20px; will-change: transform; }
-    .bcard {
-      flex: none; width: 250px; height: 330px;
-      display: flex; flex-direction: column; align-items: center; padding: 26px 20px 0; border-radius: var(--r-card);
-      text-align: center; box-shadow: 14px 20px 34px -14px rgba(var(--tint-rgb), 0.22);
-      transition: opacity 0.9s cubic-bezier(.65, 0, .35, 1), transform 0.9s cubic-bezier(.22, 1, .36, 1);
-      transition-delay: calc(var(--i, 0) * 0.12s);
-    }
-    .bcard.is-leaving { opacity: 0; transition-delay: 0s; }
-    .motion .flow.st0 .bcard:not(:first-child) { opacity: 0; transform: translateX(50px); }
-    .motion .flow.st00 .bcard:first-child { opacity: 0; transform: scale(0.9) translateY(20px); }
-    .bcard small { font-size: 13px; color: var(--text-sub); }
-    .bcard b { margin-top: 6px; font-size: 18px; line-height: 1.35; letter-spacing: -0.02em; }
-    .bcard img { width: 150px; height: 150px; margin-top: auto; margin-bottom: 18px; filter: drop-shadow(0 16px 16px rgba(var(--tint-rgb), 0.18)); animation: bob 3.6s var(--ease) infinite alternate; animation-delay: var(--d, 0s); }
-    .bcard { position: relative; }
 
     /* ───── 자주 묻는 질문 ───── */
     /* 왼쪽 제목·안내·버튼 / 오른쪽 목록. 바탕은 다른 섹션처럼 파랑·크림 빛 번짐 */
@@ -639,7 +563,6 @@
     /* ═════ 빚 탕감 계산기: 질문 5개를 한 장씩 → 분석 중(2초) → 완료 ═════ */
     .calc { --glows: radial-gradient(45% 50% at 0% 40%, rgba(220, 231, 251, 0.95), transparent 70%), radial-gradient(40% 45% at 100% 85%, rgba(255, 242, 210, 0.85), transparent 70%); background: #f4f7fd; }
     .calc-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; gap: 56px; }
-    .calc .eyebrow b { background: #fff; }
     .calc-lead { margin-top: 28px; font-size: 26px; font-weight: var(--fw-bold); line-height: 1.5; letter-spacing: -0.02em; }
     .calc-card { display: flex; flex-direction: column; min-height: 500px; padding: 36px; border-radius: 32px; background: #fff; box-shadow: 0 34px 70px -34px rgba(var(--tint-rgb), 0.35), inset 0 0 0 1px var(--line); }
     .calc-prog { display: flex; align-items: center; gap: 14px; font-size: 15px; color: var(--text-sub); white-space: nowrap; }
@@ -863,7 +786,7 @@
 
     /* 움직임 줄이기: 반복 움직임도 멈춤 */
     @media (prefers-reduced-motion: reduce) {
-      .acard, .bcard img, .notice-spark svg, .vd-eq b { animation: none; }
+      .acard, .vd-eq b { animation: none; }
     }
 
     /* ───── 태블릿·모바일 ───── */
@@ -874,6 +797,7 @@
       .vd { grid-template-columns: 290px minmax(0, 1fr); gap: 44px; } .vd-phone { --pw: 262px; } /* 태블릿: 휴대폰 조금 작게 */
     }
     @media (max-width: 768px) {
+      .m-br { display: inline; }
       .header .container { height: 60px; }
       .logo { font-size: 18px; }
       .pill { height: 56px; padding: 0 34px; }
@@ -889,16 +813,8 @@
       .hero-actions .pill { flex: 1 1 100%; }
       .hero-tel { display: none; }
       .chev { bottom: 26px; }
-      .picks-grid { grid-template-columns: 1fr; gap: 0; }
-      .notice { --ch: 100px; --gp: 12px; margin: 40px 0 0; }
-      .notice-card { border-radius: 24px; }
-      .motion .notice.st0 .notice-card, .motion .notice.st1 .notice-card { width: 100px; border-radius: 50px; }
-      .notice-spark { left: 18px; top: 18px; width: 64px; height: 64px; }
-      .notice-msg { left: 92px; right: 84px; font-size: 15px; }
-      .notice-obj { right: 6px; top: -22px; width: 92px; height: 92px; }
       .item-title { font-size: 22px; }
       /* 해결 방법 카드: 옆으로 넘기기 (다음 카드가 살짝 보임) */
-      .about { padding-bottom: 48px; }
       .about-card { margin-top: 32px; padding: 24px 18px; border-radius: 26px; }
       .about-def { font-size: 19px; }
       .about-facts { grid-template-columns: 1fr; gap: 10px; margin-top: 22px; padding-top: 22px; }
@@ -906,7 +822,6 @@
       .about-fact img { width: 44px; height: 44px; }
       .about-fact b { font-size: 16px; }
       .about-fact small { font-size: 13px; }
-      .ways { padding-top: 48px; }
       .way-grid { display: flex; gap: 14px; margin: 32px -20px 0; padding: 0 20px 56px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
       .way-grid::-webkit-scrollbar { display: none; }
       .way { flex: 0 0 84%; scroll-snap-align: center; padding: 26px 20px 30px; border-radius: 28px; }
@@ -926,17 +841,6 @@
       .acard.is-pop { scale: 1.04; }
       .a-docs { gap: 5px; font-size: 10.5px; }
       .a-doc::after { width: 13px; height: 13px; right: -3px; bottom: -3px; }
-      .docs .deck { width: auto; margin-top: 36px; }
-      .deck { height: 520px; }
-      .dphone[data-pos="1"] { transform: translateX(120px) scale(0.96); }
-      .dphone[data-pos="2"] { transform: translateX(240px) scale(0.92); }
-      .dphone[data-pos="3"] { transform: translateX(330px) scale(0.9); }
-      .dphone[data-pos="L"] { transform: translateX(-140px) scale(0.96); }
-      .benefits { padding: 24px 0; }
-      .band { width: calc(100% - 24px); padding: 64px 0 70px; border-radius: 28px; }
-      .band .container { gap: 24px; }
-      .bcard { width: 220px; height: 300px; }
-      .bcard img { width: 130px; height: 130px; }
       .faq { --glows: radial-gradient(75% 26% at 0% 30%, rgba(205, 221, 250, 0.95), transparent 70%), radial-gradient(75% 26% at 100% 60%, rgba(255, 238, 200, 0.9), transparent 70%), radial-gradient(65% 20% at 15% 82%, rgba(220, 231, 251, 0.85), transparent 70%); }
       .faq-list summary { padding: 20px; font-size: 17px; }
       .faq-list details p { padding: 0 20px 22px; font-size: 15px; }

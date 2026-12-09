@@ -3,8 +3,6 @@ import { useCallback, useEffect, useRef } from 'react';
 import SectionHead from '../components/sectionHead';
 import { REVIEWS } from '../data';
 
-// 10. 실제 후기: 자필후기 12건 카드 (누르면 상세 창 #review-1~12, components/sheet.tsx)
-// 버튼으로 넘기기 + 진행 막대. 3.2초마다 저절로 넘어가는 건 motion.ts (만지고 6초 동안·마우스가 올라가 있으면 쉼)
 const SectionReviews = () => {
     const trackRef = useRef<HTMLDivElement>(null);
     const barRef = useRef<HTMLElement>(null);
@@ -44,19 +42,17 @@ const SectionReviews = () => {
     return (
         <section className="section reviews" id="reviews">
             <div className="container">
-                <div className="s-head reveal">
-                    <div>
-                        <p className="eyebrow">
-                            <b>10</b>실제 후기
-                        </p>
-                        <h2 className="s-title">
+                <SectionHead
+                    title={
+                        <>
                             <span className="grad-text">채무 최대 93% 탕감</span>,
                             <br />
-                            채움회생과 함께 다시 시작한 이야기
-                        </h2>
-                    </div>
-                    <p className="s-desc">당신의 새 출발에 든든한 조력가가 되어 드리겠습니다.</p>
-                </div>
+                            채움회생과 함께
+                            <br className="m-br" /> 다시 시작한 이야기
+                        </>
+                    }
+                    desc="당신의 새 출발에 든든한 조력가가 되어 드리겠습니다."
+                />
                 <div className="rv-wrap reveal" data-rv>
                     <div className="rv-track" data-rv-track ref={trackRef}>
                         {REVIEWS.map((r, i) => (

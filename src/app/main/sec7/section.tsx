@@ -1,5 +1,3 @@
-import { Eyebrow } from '../components/sectionHead';
-
 // 8. 자주 묻는 질문: 왼쪽 제목·안내·버튼 / 오른쪽 목록
 const FAQ = [
     {
@@ -23,7 +21,6 @@ const Section7 = () => {
         <section className="section faq" id="faq">
             <div className="container faq-grid">
                 <div className="faq-head reveal">
-                    <Eyebrow num="12" label="궁금한 점" />
                     <h2 className="s-title">자주 묻는 질문</h2>
                     <p className="s-desc">
                         더 궁금한 점은

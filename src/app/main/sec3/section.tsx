@@ -26,20 +26,16 @@ const Section3 = () => {
         <section className="section ways" id="ways">
             <div className="container">
                 <SectionHead
-                    num="07"
-                    label="해결 방법"
                     title={
                         <>
                             내 상황에 맞는
-                            <br />
-                            <span className="grad-text">3가지 해결 방법</span>
+                            <br className="m-br" /> <span className="grad-text">3가지 해결 방법</span>
                         </>
                     }
                     desc={
                         <>
                             소득이 어디서 나오는지, 갚을 여력이 있는지에 따라
-                            <br />
-                            알맞은 절차가 달라요
+                            <br className="m-br" /> 알맞은 절차가 달라요
                         </>
                     }
                 />

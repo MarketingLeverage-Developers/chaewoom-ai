@@ -4,7 +4,6 @@ import { useRouter } from 'next/navigation';
 import PrivacyAgreement from '@/headful/PrivacyAgreement/PrivacyAgreement';
 import { generateToken } from '@/libs/utils/token';
 import { useInquiryForm, normalizePhoneNumber, formatPhoneNumber, buildPhoneOverrides } from '@/libs/mleverageClient';
-import { Eyebrow } from '../components/sectionHead';
 
 // 3. 빚 탕감 계산기: 질문 5개 → 이름·연락처 → 분석 중(2초) → 완료
 // 계산기 답은 관리자 문의 목록의 채무금액·월소득·소득형태·부양가족 칸으로 같이 보냄 (채무·소득은 만원 단위 숫자)
@@ -181,7 +180,6 @@ const SectionCalc = () => {
         <section className="section calc" id="calc">
             <div className="container calc-grid">
                 <div className="reveal">
-                    <Eyebrow num="03" label="탕감 계산기" />
                     <h2 className="s-title">
                         빚 탕감 가능금액
                         <br />

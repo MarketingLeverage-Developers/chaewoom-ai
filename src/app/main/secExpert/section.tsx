@@ -6,11 +6,14 @@ const SectionExpert = () => {
         <section className="section expert" id="expert">
             <div className="container">
                 <SectionHead
-                    num="04"
-                    label="전문 변호사"
                     title={
                         <>
-                            채움회생은 <span className="grad-text">전국 1%뿐인 전문분야등록</span>,
+                            채움회생은
+                            <br className="m-br" />{' '}
+                            <span className="grad-text">
+                                전국 <span className="ex-nw">1%뿐인</span> 전문분야등록
+                            </span>
+                            ,
                             <br />
                             개인회생 전문 변호사가 함께합니다.
                         </>

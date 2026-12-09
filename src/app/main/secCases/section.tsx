@@ -7,20 +7,17 @@ const SectionCases = () => {
         <section className="section cases" id="cases">
             <div className="container">
                 <SectionHead
-                    num="02"
-                    label="성공 사례"
                     title={
                         <>
                             내 채무, 얼마나
-                            <br />
-                            <span className="grad-text">달라질 수 있을까요?</span>
+                            <br className="m-br" /> <span className="grad-text">달라질 수 있을까요?</span>
                         </>
                     }
                     desc={
                         <>
                             실제로 법원 결정을 받은 사례예요.
-                            <br />
-                            자세히 보기를 누르면 진행 과정과 결정문을 볼 수 있어요.
+                            <br className="m-br" /> 자세히 보기를 누르면
+                            <br className="m-br" /> 진행 과정과 결정문을 볼 수 있어요.
                         </>
                     }
                 />

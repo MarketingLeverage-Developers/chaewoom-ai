@@ -112,49 +112,6 @@ export function startLandingMotion() {
     // ── M2 아래 화살표: 글자가 다 올라온 뒤 깜빡이기 시작 ──
     setTimeout(() => $('.chev')?.classList.add('is-on'), 800);
 
-    // ── M3 맞춤형 해결 방법: 구슬 → 알림 카드 펼침 → 새 카드가 맨 위에 생기고 이전 카드는 한 칸씩 아래로 ──
-    // 맨 위 카드가 펼쳐지는 동시에 아래 3장이 그 뒤에서 차례로 내려와 약 1.6초 만에 4장이 다 보임.
-    // 아래 칸은 '먼저 왔던 카드' 순서(맨 위 0 → 3 → 2 → 1)라 다음에 올라오는 카드가 맨 아래에서 빠지는 카드와 같아 겹쳐 보이지 않음
-    const notice = $('[data-notice]');
-    const tpl = $$('.notice-card', notice).map((c) => c.cloneNode(true) as El); // 나오는 순서
-    const stack = $$('.notice-card', notice);
-    stack.splice(1).forEach((c) => c.remove());
-    [3, 2, 1].forEach((k) => {
-        const c = tpl[k].cloneNode(true) as El;
-        c.dataset.slot = 'wait';
-        notice.appendChild(c);
-        stack.push(c);
-    });
-    let mi = 0;
-    let firstHold = true;
-    play(
-        notice,
-        async () => {
-            notice.classList.replace('st0', 'st1'); // 구슬
-            await sleep(240);
-            notice.classList.replace('st1', 'st2'); // 카드로 펼쳐짐
-            await sleep(300);
-            notice.classList.remove('st2'); // 문구·물체 등장
-            for (let i = 1; i < stack.length; i++) {
-                stack[i].dataset.slot = String(i); // 아래 3장 차례로
-                await sleep(140);
-            }
-        },
-        async () => {
-            await wait(notice, firstHold ? 2600 : 2200);
-            firstHold = false;
-            mi = (mi + 1) % tpl.length;
-            const card = tpl[mi].cloneNode(true) as El;
-            card.dataset.slot = 'new';
-            notice.appendChild(card);
-            void card.offsetWidth; // 시작 상태를 먼저 그리고 나서 이동
-            stack.unshift(card);
-            stack.forEach((c, i) => (c.dataset.slot = String(i)));
-            const gone = stack.splice(4);
-            setTimeout(() => gone.forEach((c) => c.remove()), 1000);
-        }
-    );
-
     // ── M4 휴대폰 안 앱 동작 ──
     const roll2 = (ph: El, n: number) => {
         $('.roll2-track', ph).style.transform = `translateY(${(-n * 100) / 2}%)`;
@@ -339,68 +296,6 @@ export function startLandingMotion() {
         fill[c.dataset.chart!](c);
         await wait(fan, 2300);
     });
-
-    // ── M6 서류 준비: 휴대폰 캐러셀 + 제목 단어가 맞춰 굴러 바뀜, 배경색 1초 전환 ──
-    const docs = $('[data-docs]');
-    const deck = $('.deck', docs);
-    const dps = $$('.dphone', deck);
-    const track = $('.roll-track', docs);
-    const n = dps.length;
-    let di = 0;
-    // 굴러 바뀌는 단어 칸의 폭은 가장 긴 단어에 맞춰 CSS가 저절로 정함 (JS로 재지 않음)
-    const setPos = () =>
-        dps.forEach((p, i) => {
-            const d = (i - di + n) % n;
-            p.dataset.pos = d === n - 1 ? 'L' : String(d);
-        });
-    play(
-        docs,
-        async () => {
-            docs.classList.add('is-active');
-            await sleep(300);
-            deck.classList.remove('st0');
-            await sleep(300);
-        },
-        async () => {
-            await wait(docs, 1800);
-            di += 1;
-            track.style.transform = `translateY(${(-di * 100) / (n + 1)}%)`;
-            if (di === n) {
-                di = 0;
-                setTimeout(() => noTransition([track], () => (track.style.transform = '')), 650);
-            }
-            setPos();
-        }
-    );
-
-    // ── M7 채움과 함께하면: 한 장 먼저 → 줄지어 왼쪽으로 흐름, 넘어가는 카드는 흐려짐 ──
-    const flow = $('[data-flow]');
-    const ftrack = $('.flow-track', flow);
-    play(
-        flow,
-        async () => {
-            await sleep(100);
-            flow.classList.remove('st00');
-            await sleep(800);
-            flow.classList.remove('st0');
-            await sleep(800);
-        },
-        async () => {
-            await wait(flow, 2000);
-            if (flow.matches(':hover')) return;
-            const first = ftrack.firstElementChild as El;
-            const step = first.offsetWidth + parseFloat(getComputedStyle(ftrack).gap);
-            first.classList.add('is-leaving');
-            ftrack.style.transition = 'transform .9s cubic-bezier(.65, 0, .35, 1)';
-            ftrack.style.transform = `translateX(${-step}px)`;
-            await sleep(950);
-            noTransition([ftrack, first], () => {
-                ftrack.appendChild(first);
-                ftrack.style.transform = '';
-                first.classList.remove('is-leaving');
-            });
-        }
-    );
 
     // ── 성공 사례: 카드가 보이면 도넛이 0부터 차오르고 탕감률 숫자가 올라감 (한 번) ──
     const caseGrid = $('[data-cases]');
